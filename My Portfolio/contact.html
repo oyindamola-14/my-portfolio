@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact Me - Portfolio</title>
+<style>
+    body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f5f5f5;
+        color: #333;
+    }
+
+    /* Navigation Bar */
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        background-color: #6C63FF;
+        padding: 0.5rem 1rem;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav ul li {
+        margin: 0.5rem;
+    }
+
+    nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+        color: #FFD700;
+    }
+
+    #darkModeToggle {
+        background: black;
+        color:white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    header {
+        background-color: #6C63FF;
+        color: white;
+        text-align: center;
+        padding: 1.5rem 1rem;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 2rem;
+    }
+
+    .contact-container {
+        max-width: 900px;
+        margin: auto;
+        padding: 2rem;
+        background: white;
+        box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+        border-radius: 10px;
+        margin-top: -30px;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    input, textarea {
+        padding: 0.8rem;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+
+    button[type="submit"] {
+        background-color: #6C63FF;
+        color: white;
+        border: none;
+        padding: 0.8rem;
+        font-size: 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .welcome_section {
+        margin-top: 2rem;
+    }
+
+    .footer_div {
+        text-align: center;
+        padding: 1rem;
+        background: #6C63FF;
+        color: white;
+    }
+
+    .footer_div ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        padding: 0;
+        margin: 0;
+    }
+
+    .footer_div img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .footer_end {
+        text-align: center;
+        padding: 0.5rem;
+        background: #f5f5f5;
+        font-size: 0.9rem;
+    }
+
+    
+    @media (max-width: 600px) {
+        nav ul {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact-container {
+            padding: 1rem;
+        }
+
+        input, textarea, button {
+            font-size: 0.9rem;
+        }
+    }
+</style>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<nav>
+    <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+        <li><a href="contact.html">CONTACT</a></li>
+        <li><a href="blog.html">BLOG</a></li>
+        <li><a href="Gallery.html">GALLERY</a></li>
+    </ul>
+    <button id="darkModeToggle">Dark Mode</button>
+</nav>
+
+<header>
+    <h1>CONTACT ME</h1>
+</header>
+
+<section class="contact-container">
+    <form id="contactForm"  action="">
+        <h2>Contact Form</h2>
+        <label>Name</label>
+        <input type="text" name="name" placeholder="Enter your name" />
+
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter your email" />
+
+        <label>Phone number</label>
+        <input type="tel" name="phone" placeholder="Phone number" />
+
+        <label>Message</label>
+        <textarea name="message" placeholder="Enter your message"></textarea>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <div class="welcome_section">
+        <h2>Get in Touch</h2>
+        <ul>
+            <li>Email: Oyindamolamoakinsola@gmail.com</li>
+            <li>Phone Number: 09032337293</li>
+            <li>Address: 11b, Samuel Edosa str., Magodo GRA II</li>
+        </ul>
+    </div>
+</section>
+
+<div class="footer_div">
+    <h3>Follow on social media</h3>
+    <ul>
+        <li><a><img src="tiktok.png" alt="TikTok"></a></li>
+        <li><a><img src="insta.jpg" alt="Instagram"></a></li>
+        <li><a><img src="X-Logo.png" alt="Twitter"></a></li>
+    </ul>
+</div>
+
+<div class="footer_end">
+    <p>Designed by Oyindamola (me)</p>
+</div>
+
+<script>
+
+    
+</script>
+
+<script>
+    
+   const toggleBtn = document.getElementById("darkModeToggle");
+
+    toggleBtn.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+
+        if (document.body.classList.contains("dark-mode")) {
+            toggleBtn.textContent = "Light Mode";
+        } else {
+            toggleBtn.textContent = "Dark Mode";
+        }
+    });
+
+    document.getElementById(contactForm).addEventListener("submit",function(event) {
+        event.preventDefault();//stop normal form submit
+
+        const form=event.target;
+        const formData=new FormData(form);
+
+        fetch(form.action,{
+            method: form.method,
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+        }).then(response=>{
+            if(response.ok){
+                alert("message sent successfully!");
+                window.location.href="index.html"; // Redirect to home page or contact.html
+            } else{alert("oops! Something went wrong.");
+            }
+        }).catch(error => { alert("Error: "+ error);
+        });
+
+    });
+</script>
+
+</body>
+</html>
+

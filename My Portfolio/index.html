@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="myscript1.js">
+        alert 
+    </script>
+    <style>
+        /* 🌞 Light Mode (default) */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #222222;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav {
+            background-color: #ffcc00;
+            padding: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #222;
+            font-weight: bold;
+        }
+
+        nav button {
+            margin-left: auto;
+            padding: 5px 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            background-color: #444;
+            color: white;
+            border-radius: 5px;
+        }
+
+        /* Dark Mode Styles 🌙 */
+        body.dark-mode {
+            background-color: #121212;
+            color: #ffffff;
+        }
+
+        body.dark-mode nav {
+            background-color: #333333;
+        }
+
+        body.dark-mode nav a {
+            color: #ffffff;
+        }
+
+        body.dark-mode nav button {
+            background-color: #ffcc00;
+            color: #000;
+        }
+
+        body.dark-mode table {
+            border-color: #ffffff;
+        }
+
+        body.dark-mode input,
+        body.dark-mode textarea {
+            background-color: #333333;
+            color: #ffffff;
+            border: 1px solid #555;
+        }
+
+        body.dark-mode footer,
+        body.dark-mode .footer_section {
+            background-color: #1f1f1f;
+        }
+        @media (max-width: 600px) {
+        nav ul {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact-container {
+            padding: 1rem;
+        }
+
+        input, textarea, button {
+            font-size: 0.9rem;
+        }
+    }
+    </style>
+</head>
+
+<body>
+
+    <!-- preloader -->
+     <div class="preloader">
+        <div class="dot"></div>
+           <div class="dot"></div>
+              <div class="dot"></div>
+     </div>
+<header>
+    <nav>
+        <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+            <li><a href="blog.html">BLOG</a></li>
+            <li><a href="gallery.html">GALLERY</a></li>   
+        </ul>
+        <button id="darkModeToggle">Dark Mode</button>
+    </nav>
+</header>
+
+<section>
+    <img class="banner_image" src="bg.jpg" alt="Website banner" style="width:100%;">
+</section>
+
+<section>
+    <div id="welcome">
+        <div class="welcome_section">
+            <h2>Welcome to my page</h2>
+            <p>My name is Oyindamola and I'm a teenage web developer.</p>
+        </div>
+
+        <div class="welcome_section">
+            <img class="welcome_image" src="contact.jpg" alt="Contact illustration" style="width:100%;">
+        </div>
+    </div>
+</section>
+
+<section> 
+    <table border="2">
+        <tr>
+            <th>Skills</th>
+            <th>Skill Level</th>
+        </tr>
+        <tr>
+            <td>Scratch</td>
+            <td>Expert</td>
+        </tr>
+        <tr>
+            <td>HTML</td>
+            <td>Intermediate</td>
+        </tr>
+        <tr>
+            <td>Python</td>
+            <td>Intermediate</td>
+        </tr>
+    </table>
+</section>
+
+<!-- contact -->
+<form action="">
+    <h1 class="form_contact">Contact Form</h1>
+    <label>Name</label><br>
+    <input placeholder="Enter your name"><br>
+
+    <label>Email</label><br>
+    <input placeholder="Enter your email"><br>
+
+    <label>Phone number</label><br>
+    <input placeholder="Phone number"><br>
+
+    <label>Message</label><br>
+    <textarea placeholder="Enter your message"></textarea><br>
+
+    <button>Submit</button>
+</form>
+
+<!-- footer -->
+<section>
+    <div class="footer_section">
+        <div class="footer_div">
+            Learning web dev is important to me
+        </div>
+
+        <div class="footer_div">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+                <li><a href="blog.html">BLOG</a></li>
+                <li><a href="gallery.html">GALLERY</a></li> 
+            </ul>
+        </div>
+
+        <div class="footer_div">
+            <h3>Follow on social media</h3>
+            <ul>
+                <li><a href="#"><img src="tiktok.png" alt="TikTok" style="width: 10%; height: 10%;"></a></li>
+                <li><a href="#"><img src="insta.jpg" alt="Instagram" style="width: 10%; height: 10%;"></a></li>
+                <li><a href="#"><img src="X-Logo.png" alt="Twitter" style="width: 10%; height: 10%;"></a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="footer_end">
+    <p>Designed by Oyindamola (me)</p>
+</div>
+
+<script>
+    const toggleBtn = document.getElementById("darkModeToggle");
+
+    toggleBtn.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+
+        if (document.body.classList.contains("dark-mode")) {
+            toggleBtn.textContent = "Light Mode";
+        } else {
+            toggleBtn.textContent = "Dark Mode";
+        }
+    });
+
+    window.addEventListener("load", () => {
+        const preloader = document.getElemetById('preloader');
+        preloader.classList.add=('hidden');
+    });
+
+ 
+    setTimeout(() => {
+        preloader.style.display = 'none';
+    }, 500);
+
+
+    
+ </script> 
+
+
+        
+</div>
+
+</body>
+</html>
+ 

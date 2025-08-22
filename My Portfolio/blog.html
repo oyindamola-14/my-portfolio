@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Portfolio</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        /* Navigation Bar */
+        nav {
+                        padding: 1rem 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        nav .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #FFD700;
+        }
+
+        header {
+            background-color: #6C63FF;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        header h1 {
+            margin: auto;}
+
+            @media (max-width: 600px) {
+        nav ul {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact-container {
+            padding: 1rem;
+        }
+
+        input, textarea, button {
+            font-size: 0.9rem;
+        }
+    }
+
+    .post {border: 1px solid #ccc;
+        padding: 15px;
+
+        margin:  10px 0;
+
+        border-radius: 5px;}
+
+            </style>
+            <header>
+                <link rel="stylesheet" href="style.css">
+               
+    
+<nav>
+    <ul>
+        
+              <li><a href="index.html"> HOME</a></li>
+                <li><a href="about.html ">ABOUT</a></li>
+                  <li><a href="contact.html">CONTACT</a></li>
+                   <li><a href="blog.html"> BLOG</a></li>
+                   <li><a href="Gallery.html">GALLERY</a></li>   
+                   <li><a href="posts.html"> Post </a></li>
+      <button id="darkModeToggle">Dark Mode</button>
+     </ul>
+</nav>
+</header>
+     <section class="about-container">
+        <div class="about-content">
+            <div class="about-text">
+MY BLOG
+            </section>
+<!-- <h1></h1>
+When I set out to build my portfolio site, I knew it had to do more than just look good—it had to tell a story, 
+reflect my personality, and make a strong case for why someone should work with me. I wanted it to feel intentional, 
+intuitive, and quietly confident <br>
+🔧 The Tools I Used <br>
+- Framework: I chose [insert framework, e.g., React, WordPress, Webflow] for its flexibility and ease of customization. <br>
+- Design: I sketched wireframes in Figma, focusing on clean layouts and strong visual hierarchy. <br>
+- Hosting: I deployed via [e.g., Netlify, Vercel, GitHub Pages], which made updates seamless. <br>
+- Content: Every word was written to reflect my voice—no generic “Hello, I’m passionate about design” fluff <br>.
+✅ What Worked Well <br>
+- Minimalist Design: I kept it simple, letting my work speak for itself. <br>
+- Responsive Layout: Mobile-first design ensured it looked great on any device. <br>
+- Case Studies: I included detailed breakdowns of select projects to show my process and impact. <br>
+🤔 What I’d Do Differently1
+- More Personality: I played it a bit too safe. Next iteration, I’ll inject more of my humor, quirks, 
+and behind-the-scenes stories. <br>
+- Better Performance Optimization: I focused heavily on aesthetics, but I’d spend more time optimizing 
+load speed and accessibility. <br>
+- Interactive Elements: I’d love to add subtle animations or micro-interactions to 
+make the experience more dynamic without overwhelming the user. <br>
+
+<h2>🎨 Why Good Design Is Inevitable </h2>
+<p><br>
+Design isn’t just decoration—it’s how things work. Whether you're building a website, an app, or
+ a brand, good design is inevitable because: <br>
+- Users Expect It: In a world of endless options, people gravitate toward what feels intuitive and delightful. <br>
+- It Builds Trust: Clean, thoughtful design signals professionalism and credibility.  <br>
+- It Solves Problems: Good design isn’t just pretty—it’s functional. It guides users, reduces friction, and enhances 
+experience. <br>
+- It’s Invisible When Done Right: The best design often goes unnoticed because it feels natural. That’s the magic. 
+In building my portfolio, I realized that every design choice—from font size to button placement—was a chance to
+ communicate something. And when done well, design becomes inevitable. Not because it’s trendy, but because it's necessary
+ </p><br>
+ -->
+
+
+            
+
+</section>
+<div id="blogPosts"></div>
+     
+</nav>
+<div class="footer_div">
+        <h3>Follow on social media</h3>
+        <ul>
+            <li><a><img src="tiktok.png" alt="TikTok" style="width: 10%; height: 10%;"></a></li>
+            <li><a><img src="insta.jpg" alt="Instagram" style="width: 10%; height: 10%;"></a></li>
+            <li><a><img src="X-Logo.png" alt="Twitter" style="width: 10%; height: 10%;"></a></li>
+        </ul>
+
+        </div>
+        
+    
+</section>
+
+<div class="footer_end">
+    <p>Designed by Oyindamola(me)</p>
+
+</div>
+
+<script>
+    const toggleBtn = document.getElementById("darkModeToggle");
+
+    toggleBtn.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+
+        if (document.body.classList.contains("dark-mode")) {
+            toggleBtn.textContent = "Light Mode";
+        } else {
+            toggleBtn.textContent = "Dark Mode";
+        }
+    });
+
+// load posts from sessionStorage (try both 'posts' and older 'post' key for compatibility)
+const postsRaw = sessionStorage.getItem('posts') || sessionStorage.getItem('post');
+let posts = [];
+try {
+    posts = postsRaw ? JSON.parse(postsRaw) : [];
+    if (!Array.isArray(posts)) posts = [];
+} catch (e) {
+    console.warn('Failed to parse posts from sessionStorage:', e);
+    posts = [];
+}
+
+const blogPostsContainer = document.getElementById('blogPosts');
+if (!blogPostsContainer) {
+    console.warn('blogPosts container not found');
+} else if (posts.length === 0) {
+    // No saved posts — show a helpful demo post so the page isn't empty.
+    const demoPost = {
+        title: 'Welcome to my blog',
+        content: 'This is a demo post. Create posts via posts.html to see them appear here.\n\nTip: open DevTools → Application → Session Storage to inspect saved posts.'
+    };
+    const demoEl = document.createElement('div');
+    demoEl.className = 'post';
+    demoEl.innerHTML = `\n        <h2>${demoPost.title}</h2>\n        <p>${demoPost.content.replace(/\n/g, '<br>')}</p>\n    `;
+    blogPostsContainer.appendChild(demoEl);
+
+    // Provide a tiny action to persist the demo post for testing
+    const persistBtn = document.createElement('button');
+    persistBtn.textContent = 'Save demo post (persist)';
+    persistBtn.style.marginTop = '8px';
+    persistBtn.addEventListener('click', () => {
+        sessionStorage.setItem('posts', JSON.stringify([demoPost]));
+        // reload to show the persisted post using the normal flow
+        location.reload();
+    });
+    blogPostsContainer.appendChild(persistBtn);
+} else {
+    posts.forEach(post => {
+        const postElement = document.createElement('div');
+        postElement.className = 'post';
+        postElement.innerHTML = `\n            <h2>${(post.title||'').toString()}</h2>\n            <p>${(post.content||'').toString()}</p>\n        `;
+        blogPostsContainer.appendChild(postElement);
+    });
+}
+
+
+</script>
+</body>
+
+</html>

@@ -1,0 +1,237 @@
+body{
+    background-color: azure;
+    color: black;
+}
+
+header{
+    background-color: grey;
+    color: black;
+}
+
+header nav{
+    justify-items: center;
+
+    position: relative;
+    
+}
+
+header nav ul{
+    list-style-type: none;
+    display: flex;
+    text-align: center;
+    
+}
+
+header nav ul li{
+    padding: 20px 20px;
+}
+
+/*add hover to all the header as assignment, create pages for the other site thingies, remove the underline and work o
+the nav bar for honey loops, include the header in each web page also add hover effect to the buttonn*/
+
+/* banner image */
+
+.banner_image{
+    width: 100%;
+    height: 70vh;
+}
+
+
+nav ul li a:hover{
+    background-color: white;
+    color: black;
+    text-decoration: none;
+}
+
+nav ul li a{
+    text-decoration: none;
+    align-items: center;
+}
+    
+#welcome{
+    display: flex;
+    justify-content: center;
+    margin: 30px;
+}
+
+.welcome_image{
+display: block;
+height: 50%;
+width: 50%;
+}
+
+
+
+.welcome_section{
+    width: 50%;
+    text-align: center;
+}
+
+table{
+    margin: auto;
+}
+
+table tr th {
+    padding: 10px;
+}
+
+table tr td {
+    padding: 10px;
+}
+
+form{
+    background-image: url(bg.jpg);
+    background-repeat: no-repeat;
+    width: 100%;
+    text-align: center;
+    padding: 5px;
+    margin: 5px;
+    
+}
+
+.form_contact{
+    text-align: center;
+    font-size: x-large;
+}
+
+
+.footer_section{
+   justify-content: center;
+    text-align:center;
+    display: flex;
+  
+
+}
+
+.footer_div{
+    width: 33.3%;
+    
+   
+}
+
+.footer_div ul li{
+    list-style-type: none;
+    
+}
+
+.footer_end{
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 5px auto;
+}
+
+.about-container{
+text-align: center;
+background-color: blue;
+color: white;
+padding: 200px;
+margin: 20px 0px;
+font-size: 2rem;
+}
+
+#complete_work{
+    text-align: center;
+}
+
+.welcome_section ul {
+list-style-type: none;
+text-align: left;
+}
+
+@media(max-width:600px){
+    .footer_section{
+        display: block;
+    }
+}
+
+@media(max-width:450px){
+    header nav ul{
+        display: block;
+    }
+}
+
+
+.dark-mode{
+    background-color: black;
+    color: white;
+}
+
+.dark-mode header nav ul li a{
+    color: white;
+}
+
+.dark-mode table,
+.dark-mode th,
+.dark-mode td{
+    border-color: white;
+}
+
+.dark-mode input,
+.dark-mode textarea{
+    background-color: black;
+    color: white;
+    border: 1px solid #444;
+}
+
+.dark-mode button{
+    background-color: #333;
+    color: white;
+}
+@media(max-width: 600px){
+    .gallery_images{
+        display: block;
+    }
+}
+
+@media(max-width:600px){
+    .footer_div{
+        text-align: center;
+        width: 60%;
+    }
+    .footer_div ul img{
+        width: 30%;
+         height: 30%;
+    }
+}
+
+.preloader{
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+.preloader.hidden{
+    opacity: 0;
+    visibility: hidden;
+}
+
+.dot{
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: powderblue;
+    animation: bounce 1s infinite alternate;
+}
+
+.dot:nth-child(2){
+    animation-delay: 0.2s;
+}
+
+@keyframes bounce {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-20px);
+    }
+}
